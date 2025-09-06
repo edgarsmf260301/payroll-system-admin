@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  /* Mobile optimizations */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Custom scrollbar for better mobile experience */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Smooth scrolling for better mobile experience */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent horizontal scroll on mobile */
+* {
+  box-sizing: border-box;
+}
+
+/* Form improvements for mobile */
+.form-scroll-container {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Better focus states for mobile */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+/* Improved touch targets */
+button, input[type="checkbox"], input[type="radio"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Custom scrollbar for form containers */
+.form-scroll-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.form-scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.form-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+  border-radius: 2px;
+}
+
+.form-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.8);
+}
+
+/* Custom animations for checkboxes */
+@keyframes fadeInZoom {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.animate-in {
+  animation: fadeInZoom 0.2s ease-out;
+}
+
+.fade-in-0 {
+  animation-delay: 0s;
+}
+
+.zoom-in-50 {
+  animation-name: fadeInZoom;
+}
+
+/* Improved checkbox hover effects */
+.checkbox-container:hover .checkbox-box {
+  transform: scale(1.05);
+}
+
+/* Better focus states for custom checkboxes */
+.checkbox-container:focus-within .checkbox-box {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* Estilos estandarizados para tablas de datos */
+@layer components {
+  .data-table-container {
+    @apply bg-slate-900 rounded-xl shadow-2xl border border-gray-700 w-full overflow-hidden;
+  }
+
+  .data-table {
+    @apply w-full;
+  }
+
+  .data-table-header {
+    @apply bg-slate-800 border-b border-gray-700;
+  }
+
+  .data-table-header-cell {
+    @apply text-left p-4 text-gray-300 font-semibold;
+  }
+
+  .data-table-header-cell-actions {
+    @apply text-right p-4 text-gray-300 font-semibold;
+  }
+
+  .data-table-row {
+    @apply border-b border-gray-700 hover:bg-slate-800/50 transition-colors;
+  }
+
+  .data-table-cell {
+    @apply p-4 text-gray-300;
+  }
+
+  .data-table-cell-primary {
+    @apply p-4 text-white font-medium;
+  }
+
+  .data-table-actions {
+    @apply flex items-center justify-end gap-2;
+  }
+
+  .data-table-action-btn {
+    @apply p-2 rounded-lg transition-colors;
+  }
+
+  .data-table-action-btn-edit {
+    @apply text-blue-400 hover:text-blue-300 hover:bg-blue-900/30;
+  }
+
+  .data-table-action-btn-delete {
+    @apply text-red-400 hover:text-red-300 hover:bg-red-900/30;
+  }
+
+  .data-table-empty {
+    @apply p-6 text-gray-400 text-center;
+  }
+
+  .data-table-loading {
+    @apply p-6 text-gray-400 text-center;
+  }
+
+  /* Responsive breakpoints para tablas */
+  .table-responsive-sm {
+    @apply hidden sm:table-cell;
+  }
+
+  .table-responsive-md {
+    @apply hidden md:table-cell;
+  }
+
+  .table-responsive-lg {
+    @apply hidden lg:table-cell;
+  }
+
+  .table-responsive-xl {
+    @apply hidden xl:table-cell;
+  }
+
+  .table-responsive-2xl {
+    @apply hidden 2xl:table-cell;
+  }
+}
+
+.react-datepicker__header, .react-datepicker__month, .react-datepicker__day, .react-datepicker__current-month, .react-datepicker__day-name, .react-datepicker__navigation, .react-datepicker__triangle, .react-datepicker__year-read-view--down-arrow, .react-datepicker__month-read-view--down-arrow, .react-datepicker__year-dropdown, .react-datepicker__month-dropdown {
+  background-color: #1e293b !important;
+  color: #fff !important;
+  border-color: #334155 !important;
+}
+.react-datepicker__day--selected, .react-datepicker__day--keyboard-selected {
+  background-color: #2563eb !important;
+  color: #fff !important;
+}
+.react-datepicker__day:hover {
+  background-color: #334155 !important;
+  color: #fff !important;
+}
+.react-datepicker__navigation-icon::before {
+  border-color: #fff !important;
+}
+.react-datepicker__day--today {
+  border-bottom: 2px solid #2563eb !important;
+}
+.react-datepicker__input-container input {
+  background-color: #1e293b !important;
+  color: #fff !important;
+  border-color: #334155 !important;
+}
+
+/* Forzar ícono de calendario blanco en inputs de fecha (filtro más fuerte y simple) */
+input[type="date"].dark-date-input::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(100) grayscale(1) !important;
+  -webkit-filter: invert(1) brightness(100) grayscale(1) !important;
+  opacity: 1 !important;
+}
+input[type="date"].dark-date-input {
+  color-scheme: dark;
+}
+/* Firefox */
+input[type="date"].dark-date-input::-moz-calendar-picker-indicator {
+  filter: invert(1) brightness(100) grayscale(1) !important;
+}
+/* Edge/IE */
+input[type="date"].dark-date-input::-ms-input-placeholder {
+  color: #fff;
+}
+
+/* Ícono de calendario blanco para todos los inputs de fecha en navegadores Chromium */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(2);
+}
+
+/* Fade-in para tablas y filtros */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-in forwards;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+/* SkeletonTable y MultiFilter usan animate-pulse de Tailwind, pero si no tienes Tailwind, agrega esto: */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulse {
+  animation: pulse 1.5s cubic-bezier(0.4,0,0.6,1) infinite;
+}

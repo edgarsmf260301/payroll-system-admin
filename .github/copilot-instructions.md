@@ -1,0 +1,3 @@
+<!-- Use this file to provide workspace-specific custom instructions to Copilot. For more details, visit https://code.visualstudio.com/docs/copilot/copilot-customization#_use-a-githubcopilotinstructionsmd-file -->
+
+All folders, files, and code must be in English. All UI text visible to the user must be in Spanish. Use clean, scalable, and modular code. Use Tailwind CSS for styling. Organize features in /src/features with subfolders for companies, deductions, home, and settings. Use /src/components for shared components, /src/layouts for layouts, and other folders as needed for hooks, utils, context, lib, and assets.
